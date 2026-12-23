@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zabbix | Controle de Alertas Ativos</title>
+<style>
+:root{
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:light;
+  --page-bg:#f2f5fa; --surface:#fff; --border:#e0e6ef; --ink:#17283e; --muted:#52637a;
+  --primary:#155ca3; --primary-ink:#fff; --soft-bg:#edf3fb; --soft-ink:#15518a; --soft-border:#b7cce1;
+  --danger-bg:#fff0ee; --danger-ink:#9c3028; --danger-border:#e5b8b3; --focus:#74b4ff;
+  --input-bg:#fff; --input-border:#c2cddd; --metric-bg:#edf4fc; --metric-value:#0c548f;
+  --track-bg:#e4ebf3; --chart-fill:#2074b8; --chart-host-fill:#159489; --scroll-border:#dbe3ee;
+  --table-line:#e5eaf1; --table-head:#eaf0f8; --suggest-border:#b9c9dc;
+  --shadow-card:rgba(24,40,58,.035); --shadow-popup:rgba(23,40,62,.14);
+  --host-hover:#eef6ff; --host-selected:#d5eafa; --resizer-hover:#8fb5dd;
+  --sev0-bg:#e6eaf0; --sev0-ink:#425168; --sev1-bg:#dcefff; --sev1-ink:#175b8c;
+  --sev2-bg:#fff2c7; --sev2-ink:#795400; --sev3-bg:#ffe0b3; --sev3-ink:#884600;
+  --sev4-bg:#ffd2c9; --sev4-ink:#982e20; --sev5-bg:#f4c7d4; --sev5-ink:#8e1435;
+  --warning-ink:#a44d0b; --pill-bg:#e7f3ef; --pill-ink:#13634c; --compare-bg:#f3f6fa;
+  color:var(--ink);background:var(--page-bg);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page-bg:#0b0e13; --surface:rgba(20,26,34,.96); --border:#29343f; --ink:#e9eef3; --muted:#8e9cab;
+  --primary:#ff4d4d; --primary-ink:#fff; --soft-bg:#1a232e; --soft-ink:#e9eef3; --soft-border:#394652;
+  --danger-bg:#3b2428; --danger-ink:#ffb5aa; --danger-border:#704149; --focus:#ff7a59;
+  --input-bg:#141a22; --input-border:#394652; --metric-bg:#1a232e; --metric-value:#ff7a59;
+  --track-bg:#29343f; --chart-fill:#ff4d4d; --chart-host-fill:#ff7a59; --scroll-border:#29343f;
+  --table-line:#29343f; --table-head:#1a232e; --suggest-border:#394652;
+  --shadow-card:rgba(0,0,0,.24); --shadow-popup:rgba(0,0,0,.42);
+  --host-hover:#1e2a36; --host-selected:#293c50; --resizer-hover:#ff7a59;
+  --sev0-bg:#313944; --sev0-ink:#c5ced8; --sev1-bg:#20394b; --sev1-ink:#9bd4ff;
+  --sev2-bg:#4a3d20; --sev2-ink:#f6d88a; --sev3-bg:#4a3420; --sev3-ink:#ffc18a;
+  --sev4-bg:#4b2c2b; --sev4-ink:#ffb0a6; --sev5-bg:#492638; --sev5-ink:#ffabc4;
+  --warning-ink:#ffba7c; --pill-bg:#173a31; --pill-ink:#9de0c8; --compare-bg:#141a22;
+}
+:root[data-theme="voke"]{
+  color-scheme:light;
+  --page-bg:#f2a9f3; --surface:rgba(251,243,251,.96); --border:#c98fcb; --ink:#1f3a63; --muted:#3a5275;
+  --primary:#2d4a7c; --primary-ink:#fff; --soft-bg:#f7d3f8; --soft-ink:#1f3a63; --soft-border:#c98fcb;
+  --danger-bg:#f8dce9; --danger-ink:#8e1435; --danger-border:#d7a0b5; --focus:#3d64a3;
+  --input-bg:#fff9ff; --input-border:#c98fcb; --metric-bg:#f7d3f8; --metric-value:#2d4a7c;
+  --track-bg:#e5c6e7; --chart-fill:#2d4a7c; --chart-host-fill:#3d64a3; --scroll-border:#c98fcb;
+  --table-line:#dfc0e0; --table-head:#f7d3f8; --suggest-border:#c98fcb;
+  --shadow-card:rgba(31,58,99,.09); --shadow-popup:rgba(31,58,99,.18);
+  --host-hover:#f7d3f8; --host-selected:#e8c2ea; --resizer-hover:#3d64a3;
+  --warning-ink:#884600; --pill-bg:#e4f2e9; --pill-ink:#245d48; --compare-bg:#f8e9f8;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--page-bg);color:var(--ink);transition:background-color .3s ease,color .3s ease}main{width:calc(100% - 20px);max-width:1920px;margin:12px auto;padding:0 4px}header{margin-bottom:12px}.app-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.app-heading{min-width:0}.theme-control{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding-top:2px}.theme-control label{font-size:13px;font-weight:650;color:var(--muted)}#themeSelect{min-width:142px;background:var(--input-bg);color:var(--ink)}h1{margin:0;font-size:27px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:10px 0}p{line-height:1.45}.sub,.hint{color:var(--muted)}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 3px 14px var(--shadow-card);transition:background-color .3s ease,border-color .3s ease,color .3s ease}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}.filegroup{display:flex;flex:1 1 330px;flex-direction:column;gap:6px;min-width:min(330px,100%)}button,.filebutton{background:var(--primary);color:var(--primary-ink);border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font:inherit;display:inline-block}button.alt{background:var(--soft-bg);color:var(--soft-ink);border:1px solid var(--soft-border)}button.danger{background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-border)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}input,select,textarea{font:inherit;border:1px solid var(--input-border);border-radius:7px;padding:9px;color:var(--ink);background:var(--input-bg)}input[type=file]{max-width:100%;width:100%}input[type=search]{width:min(420px,100%)}textarea{width:100%;min-height:180px;line-height:1.6;resize:vertical}input[type=text]{min-width:100px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.metric{background:var(--metric-bg);border-radius:9px;padding:16px}.metric strong{display:block;font-size:29px;color:var(--metric-value)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}.bar{margin:13px 0}.bartext{display:flex;justify-content:space-between;gap:14px;font-size:13px;overflow-wrap:anywhere}.track{height:12px;background:var(--track-bg);border-radius:10px;margin-top:6px;overflow:hidden}.fill{height:100%;background:var(--chart-fill);border-radius:10px}.fill.host{background:var(--chart-host-fill)}.scroll{overflow:auto;max-height:520px;border:1px solid var(--scroll-border);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--table-line);vertical-align:middle}th{position:sticky;top:0;background:var(--table-head);z-index:1;white-space:nowrap}td{overflow-wrap:anywhere}td input{width:100%;min-width:0;font-size:13px}td select{min-width:0;font-size:13px}.detail{min-width:1280px;table-layout:fixed}.detail td{padding:5px 6px;font-size:12.5px;line-height:1.3}.detail td:nth-child(3),.detail td:nth-child(4){overflow-wrap:anywhere;word-break:normal}.detail td input,.detail td textarea{display:block;width:100%;min-width:0;margin:0;font:12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;padding:6px;border-radius:6px}.detail td textarea{height:44px;min-height:40px;max-height:68px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.detail td .area-input{height:44px;min-height:40px;max-height:64px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.detail td .notes-input{height:44px;min-height:40px}.area-editor{position:relative;width:100%;min-width:0}.area-suggestions{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:5;max-height:160px;overflow:auto;background:var(--input-bg);border:1px solid var(--suggest-border);border-radius:7px;box-shadow:0 5px 16px var(--shadow-popup);padding:3px}.area-suggestions[hidden]{display:none}.area-suggestion{display:block;width:100%;padding:6px 7px;border:0;border-radius:4px;background:var(--input-bg);color:var(--ink);text-align:left;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.area-suggestion:hover,.area-suggestion:focus{background:var(--metric-bg)}.column-resizer{position:absolute;right:-3px;top:0;width:7px;height:100%;cursor:col-resize;touch-action:none;z-index:4;background:transparent}.column-resizer:hover,.column-resizer:focus-visible{background:var(--resizer-hover);outline:0}.col-resizing,.col-resizing *{cursor:col-resize!important;user-select:none!important}#hostRows tr{cursor:pointer}#hostRows tr:hover{background:var(--host-hover)}#hostRows tr.selected{background:var(--host-selected);font-weight:650}#hostRows tr:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}.tag{border-radius:5px;padding:4px 7px;white-space:nowrap;display:inline-block;font-weight:650}.s0{background:var(--sev0-bg);color:var(--sev0-ink)}.s1{background:var(--sev1-bg);color:var(--sev1-ink)}.s2{background:var(--sev2-bg);color:var(--sev2-ink)}.s3{background:var(--sev3-bg);color:var(--sev3-ink)}.s4{background:var(--sev4-bg);color:var(--sev4-ink)}.s5{background:var(--sev5-bg);color:var(--sev5-ink)}.warn{color:var(--warning-ink);font-weight:600}.muted{color:var(--muted);font-size:13px}.pill{font-size:12px;background:var(--pill-bg);border-radius:20px;padding:6px 10px;color:var(--pill-ink)}.statusline{min-height:1.5em}.compare-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}.compare-metric{background:var(--compare-bg);border:1px solid var(--border);border-radius:8px;padding:12px}.compare-metric strong{display:block;font-size:23px}.empty{padding:14px;color:var(--muted)}.spacer{height:5px}@media(max-width:600px){main{width:calc(100% - 12px);padding:0 2px}.card{padding:11px}.row>*{max-width:100%}.detail{min-width:1180px}}@media(max-width:700px){.app-header{flex-direction:column;gap:8px}.theme-control{padding-top:0}}
+:root[data-theme="dark"] .card{backdrop-filter:none}
+:root[data-theme="dark"] .area-suggestion:hover,:root[data-theme="dark"] .area-suggestion:focus{background:var(--soft-bg);color:var(--ink)}
+:root[data-theme="dark"] #hostRows tr:focus-visible{outline-color:var(--focus)}
+:root[data-theme="voke"] .area-suggestion:hover,:root[data-theme="voke"] .area-suggestion:focus{background:var(--soft-bg);color:var(--ink)}
+@media print{body{background:var(--input-bg)}button,input[type=file],.noprint,.column-resizer,.area-suggestions{display:none!important}.card{box-shadow:none;break-inside:avoid}.scroll{max-height:none;overflow:visible}textarea{border:0}main{max-width:none;width:100%;margin:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="app-header">
+  <div class="app-heading"><h1>Controle de Alertas Ativos | Zabbix</h1><p class="sub">Análise semanal para L10 / EOS e acompanhamento de chamados. Funciona localmente, sem IA ou conexão com a internet.</p></div>
+  <div class="theme-control noprint"><label for="themeSelect">Tema</label><select id="themeSelect" aria-label="Selecionar tema"><option value="vanilla">Vanilla</option><option value="dark">Escuro</option><option value="voke">Voke</option></select></div>
+</header>
+
+<section class="card">
+<h2>1. Importar alertas e levantamento anterior</h2>
+<div class="row">
+  <label class="filegroup"><strong>CSV atual do Zabbix</strong><input type="file" id="currentFile" accept=".csv,text/csv"></label>
+  <label class="filegroup"><strong>Tabela anterior preenchida (backup CSV)</strong><input type="file" id="previousFile" accept=".csv,text/csv"></label>
+</div>
+<div class="row" style="margin-top:12px"><button type="button" id="analyze">Processar arquivos</button><button type="button" id="clearFiles" class="danger">Limpar arquivos</button><span class="pill" id="saveStatus">Pronto para importar</span></div>
+<p class="hint">O arquivo atual deve conter os alertas ativos exportados pelo Zabbix. O segundo arquivo é opcional e recupera Área responsável, Chamado e Observações. A correspondência usa ID do evento quando existe nos dois arquivos; caso contrário, usa Host + Problem + data/hora original de abertura. Os dados editados também são salvos neste navegador.</p>
+<p id="status" role="status" class="muted statusline" aria-live="polite"></p>
+</section>
+
+<section class="card"><h2>2. Indicadores e gráficos</h2><div class="metrics"><div class="metric">Alertas ativos<strong id="total">0</strong></div><div class="metric">Backlog &gt; 7 dias<strong id="old">0</strong></div><div class="metric">Abertos nos últimos 7 dias<strong id="recent">0</strong></div><div class="metric">Hosts distintos<strong id="hostTotal">0</strong></div><div class="metric">Com chamado preenchido<strong id="ticketTotal">0</strong></div><div class="metric">Datas não classificadas<strong id="invalid">0</strong></div></div><div class="charts"><div><h3>Top 3 triggers (Problem), últimos 7 dias</h3><div id="triggerChart"></div></div><div><h3>Top 3 hosts, últimos 7 dias</h3><div id="hostChart"></div></div></div></section>
+
+<section class="card"><div class="row between"><h2>3. Hosts, triggers e severidades</h2><button type="button" id="clearHost" class="alt">Limpar filtros</button></div><p class="hint" id="hostFilterStatus">Clique em um host na tabela para mostrar somente suas triggers.</p><div class="charts"><div><h3>Hosts mais afetados (últimos 7 dias)</h3><div class="scroll"><table><thead><tr><th>Host (clique para filtrar)</th><th>Alertas</th><th>Triggers distintas</th></tr></thead><tbody id="hostRows"></tbody></table></div></div><div><h3>Triggers do host selecionado (últimos 7 dias)</h3><div class="scroll"><table><thead><tr><th>Problem / Trigger</th><th>Alertas</th></tr></thead><tbody id="triggerRows"></tbody></table></div></div></div><h3>Severidades presentes no CSV, todos os alertas ativos</h3><div class="scroll"><table><thead><tr><th>Severidade</th><th>Alertas</th><th>Referência</th></tr></thead><tbody id="severityRows"></tbody></table></div><p class="muted">Referência padrão do Zabbix: Not classified, Information, Warning, Average, High e Disaster. “System down” é uma descrição de problema/trigger, não uma severidade. Severidades sem registros são ocultadas.</p></section>
+
+<section class="card"><div class="row between"><h2>4. Controle operacional dos alertas</h2><div class="row noprint"><button type="button" id="exportCsv">Exportar tabela CSV (Excel)</button><button type="button" id="exportHtml" class="alt">Exportar tabela HTML</button></div></div><p class="hint">Preencha Área responsável, Chamado e Observações diretamente na tabela. As áreas já usadas aparecem como sugestões. Arraste as divisórias dos cabeçalhos para ajustar as larguras; sua preferência fica salva neste navegador. Os campos permanecem associados ao alerta e entram na exportação, inclusive quando filtros estiverem ativos.</p><div class="row noprint"><input type="search" id="search" placeholder="Buscar host, problem, chamado, observação..."><select id="filterSeverity"><option value="">Todas as severidades</option></select><select id="filterAge"><option value="">Todas as idades</option><option value="Backlog">Backlog</option><option value="Últimos 7 dias">Últimos 7 dias</option><option value="Não classificado">Data não classificada</option></select><span class="muted" id="shown"></span><datalist id="areaSuggestions"></datalist></div><div class="scroll" style="margin-top:12px"><table class="detail" id="alertTable"><colgroup><col data-column="0"><col data-column="1"><col data-column="2"><col data-column="3"><col data-column="4"><col data-column="5"><col data-column="6"><col data-column="7"></colgroup><thead><tr><th>Data de abertura</th><th>Classificação</th><th>Host</th><th>Problem / Trigger</th><th>Severidade</th><th>Área responsável</th><th>Chamado</th><th>Observações</th></tr></thead><tbody id="alertRows"></tbody></table></div></section>
+
+<section class="card"><h2>5. Resumo executivo editável</h2><textarea id="summary" aria-label="Resumo executivo" placeholder="O resumo será gerado após processar o CSV atual."></textarea><div class="row noprint"><button type="button" id="copy">Copiar</button><button type="button" id="exportTxt" class="alt">Exportar resumo TXT</button><button type="button" id="exportReport" class="alt">Exportar relatório HTML</button></div><p class="hint">O resumo é gerado automaticamente com dados locais e três parágrafos: panorama, principais hosts e principais triggers. Edite o texto antes de copiar ou exportar.</p></section>
+
+<section class="card"><div class="row between"><h2>6. Comparação com o levantamento anterior</h2><button type="button" id="exportMissing" class="alt">Exportar não presentes CSV</button></div><p class="hint" id="compareStatus">Importe uma tabela anterior para habilitar a comparação.</p><div class="compare-metrics"><div class="compare-metric">Persistentes<strong id="persistCount">—</strong></div><div class="compare-metric">Novos<strong id="newCount">—</strong></div><div class="compare-metric">Não presentes<strong id="missingCount">—</strong></div></div><h3>Alertas existentes no levantamento anterior e ausentes no atual</h3><div class="scroll"><table><thead><tr><th>Data original de abertura</th><th>Host</th><th>Problem / Trigger</th><th>Severidade</th><th>Área responsável</th><th>Chamado</th><th>Observações</th></tr></thead><tbody id="missingRows"></tbody></table></div><p class="muted">A ausência na exportação atual não significa necessariamente que o alerta foi resolvido ou normalizado. O histórico é apresentado somente como “não presente”.</p></section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const SEVS = ['Not classified','Information','Warning','Average','High','Disaster'];
+const REF = ['Sem classificação de criticidade','Informativo','Atenção','Criticidade média','Criticidade alta','Criticidade máxima'];
+const STORAGE_PREFIX = 'zbx-oper-v3:';
+let records = [], previousRecords = [], comparison = null, selectedHost = null, dirty = false, currentName = '', previousName = '';
+let currentCols = {}, previousCols = {};
+const COLUMN_LAYOUT_KEY = 'zbx-oper-layout-v1';
+const DEFAULT_COLUMN_WIDTHS = [9,8,18,28,8,13,7,9];
+const MIN_COLUMN_WIDTHS = [7,6,11,15,6,9,5,7];
+let columnWidths = [...DEFAULT_COLUMN_WIDTHS];
+
+const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const td = (tr,value) => { const cell=document.createElement('td'); cell.textContent=String(value ?? ''); tr.append(cell); return cell; };
+
+function parseCSV(text, delimiter) {
+  const result=[]; let row=[], cell='', quoted=false;
+  for(let i=0;i<text.length;i++) {
+    const ch=text[i];
+    if(ch==='"') { if(quoted && text[i+1]==='"'){cell+='"';i++;} else quoted=!quoted; }
+    else if(ch===delimiter && !quoted){row.push(cell);cell='';}
+    else if((ch==='\n'||ch==='\r') && !quoted){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>String(v).trim()!==''))result.push(row);row=[];cell='';}
+    else cell+=ch;
+  }
+  row.push(cell); if(row.some(v=>String(v).trim()!==''))result.push(row);
+  if(quoted) throw new Error('O CSV contém aspas não fechadas. Verifique o arquivo de origem.');
+  return result;
+}
+function detectDelimiter(text) {
+  const sample=text.replace(/^\uFEFF/,'').split(/\r?\n/,1)[0];
+  return [',',';','\t'].map(sep=>({sep,count:parseCSV(sample,sep)[0]?.length||0})).sort((a,b)=>b.count-a.count)[0].sep;
+}
+function findCol(headers, aliases) {
+  const normalized=headers.map(h=>norm(h));
+  for(const alias of aliases){const index=normalized.indexOf(norm(alias));if(index>=0)return headers[index];}
+  for(const alias of aliases){const target=norm(alias);const index=normalized.findIndex(h=>h.includes(target));if(index>=0)return headers[index];}
+  return '';
+}
+function parseDate(raw) {
+  const value=String(raw ?? '').trim(); if(!value)return null;
+  // Datas ISO com fuso explícito devem respeitar o fuso informado.
+  if(/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)){const parsed=new Date(value);return Number.isNaN(parsed.getTime())?null:parsed;}
+  const match=value.match(/^(\d{1,4})[-/.](\d{1,2})[-/.](\d{1,4})(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?\s*(AM|PM)?)?/i);
+  if(!match)return null;
+  let a=+match[1],b=+match[2],c=+match[3],year,month,day;
+  if(a>999){year=a;month=b;day=c;}
+  else if(a>12){day=a;month=b;year=c;}
+  else if(b>12){month=a;day=b;year=c;}
+  else {day=a;month=b;year=c;} // formato local brasileiro quando ambíguo
+  if(year<100)year+=year<50?2000:1900;
+  let hour=+(match[4]||0),minute=+(match[5]||0),second=+(match[6]||0);const meridiem=(match[8]||'').toUpperCase();
+  if(meridiem==='PM'&&hour<12)hour+=12;if(meridiem==='AM'&&hour===12)hour=0;
+  if(month<1||month>12||day<1||day>31||hour>23||minute>59||second>59)return null;
+  const date=new Date(year,month-1,day,hour,minute,second);
+  return date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day&&date.getHours()===hour&&date.getMinutes()===minute&&date.getSeconds()===second?date:null;
+}
+function severity(value) {
+  const v=norm(value);const map={'not classified':0,'nao classificado':0,'information':1,'informacao':1,'info':1,'warning':2,'aviso':2,'average':3,'media':3,'medio':3,'high':4,'alta':4,'disaster':5,'desastre':5};
+  if(Object.prototype.hasOwnProperty.call(map,v))return map[v];return /^[0-5]$/.test(v)?+v:-1;
+}
+function classify(date, now=new Date()) {
+  if(!date || Number.isNaN(date.getTime()) || date>now)return 'Não classificado';
+  return date.getTime()<now.getTime()-7*86400000?'Backlog':'Últimos 7 dias';
+}
+function identityKey(record) {
+  if(record.id)return 'event:'+norm(record.id);
+  const datePart=record.date?String(record.date.getTime()):'raw:'+norm(record.dateText);
+  if(datePart==='raw:')return 'unmatchable:'+record.rowIndex;
+  return 'fallback:'+norm(record.host)+'|'+norm(record.problem)+'|'+datePart;
+}
+function getSaved(key, record=null) {
+  try {
+    const current=JSON.parse(localStorage.getItem(STORAGE_PREFIX+key)||'null');if(current&&typeof current==='object')return current;
+    // Migração das anotações gravadas pela versão anterior.
+    let legacy=JSON.parse(localStorage.getItem('zbx-oper-v2:'+key)||'null');
+    if(!legacy && record && !record.id) {const oldKey='zbx-oper-v2:fallback:'+record.host+'|'+record.problem+'|'+record.dateText;legacy=JSON.parse(localStorage.getItem(oldKey)||'null');}
+    return legacy&&typeof legacy==='object'?legacy:{};
+  } catch { return {}; }
+}
+function saveRecord(record) {
+  try {localStorage.setItem(STORAGE_PREFIX+record.key,JSON.stringify({area:record.area,ticket:record.ticket,notes:record.notes}));$('saveStatus').textContent='Alterações salvas neste navegador';}
+  catch {$('saveStatus').textContent='Armazenamento indisponível; exporte o CSV para guardar as alterações.';}
+}
+function readFile(file) {
+  return file.arrayBuffer().then(buffer=>{
+    let decoded=new TextDecoder('utf-8').decode(buffer);
+    if(decoded.includes('\uFFFD'))decoded=new TextDecoder('windows-1252').decode(buffer);
+    return decoded.replace(/^\uFEFF/,'');
+  });
+}
+function parseSource(text, mode) {
+  const delimiter=detectDelimiter(text), matrix=parseCSV(text,delimiter);
+  if(matrix.length<2)throw new Error('O arquivo não possui cabeçalho e registros.');
+  const headers=matrix.shift().map(h=>String(h).trim());
+  const cols={
+    date:findCol(headers,['Time','Problem time','Date','Data','Data de abertura','Abertura','Início','Clock']),
+    problem:findCol(headers,['Problem / Trigger','Problem','Trigger','Problema','Description','Descrição','Name']),
+    host:findCol(headers,['Host','Device','Equipamento']),
+    severity:findCol(headers,['Severity','Severidade','Priority','Prioridade']),
+    id:findCol(headers,['Event ID','EventID','ID evento','ID do evento','ID de evento']),
+    ticket:findCol(headers,['Chamado','Ticket','Número do chamado','Numero do chamado']),
+    notes:findCol(headers,['Observações','Observacoes','Notes']),
+    area:findCol(headers,['Área responsável','Area responsavel','Área de atuação','Area de atuacao','Área','Area']),
+    classification:findCol(headers,['Classificação','Classificacao','Faixa'])
+  };
+  if(!cols.date||!cols.problem)throw new Error('Não encontrei as colunas de data de abertura e Problem / Trigger. Confirme se selecionou o CSV correto.');
+  if(mode==='current'&&!cols.host)throw new Error('O CSV atual não contém uma coluna Host reconhecida.');
+  const data=matrix.filter(row=>row.some(v=>String(v).trim()!=='')).map((row,index)=>{
+    const raw={};headers.forEach((header,i)=>raw[header]=row[i]??'');
+    const dateText=String(raw[cols.date]??'').trim(),date=parseDate(dateText);
+    const record={raw,rowIndex:index,date,dateText,host:String(raw[cols.host]??'Host não informado').trim()||'Host não informado',problem:String(raw[cols.problem]??'').trim()||'Sem Problem',sev:String(raw[cols.severity]??'Não informado').trim()||'Não informado',id:String(raw[cols.id]??'').trim(),area:String(raw[cols.area]??'').trim(),ticket:String(raw[cols.ticket]??'').trim(),notes:String(raw[cols.notes]??'').trim(),age:'Não classificado'};
+    record.key=identityKey(record);record.age=classify(date);
+    return record;
+  });
+  return {records:data,cols,headers,delimiter};
+}
+function mergeOperationalData(current, previous) {
+  const queues=new Map();
+  for(const old of previous){if(!queues.has(old.key))queues.set(old.key,[]);queues.get(old.key).push(old);}
+  const usedPrevious=new Set(),persistents=[],newRecords=[];
+  for(const currentRecord of current){
+    const queue=queues.get(currentRecord.key);const old=queue?.find(item=>!usedPrevious.has(item));
+    const saved=getSaved(currentRecord.key,currentRecord);
+    if(old){usedPrevious.add(old);persistents.push({current:currentRecord,previous:old});}
+    else newRecords.push(currentRecord);
+    // Campos não vazios do backup têm prioridade; valores vazios nunca apagam anotações locais.
+    currentRecord.area=(old?.area||'').trim()||String(saved.area||'').trim()||currentRecord.area;
+    currentRecord.ticket=(old?.ticket||'').trim()||String(saved.ticket||'').trim()||currentRecord.ticket;
+    currentRecord.notes=(old?.notes||'').trim()||String(saved.notes||'').trim()||currentRecord.notes;
+    saveRecord(currentRecord);
+  }
+  const missing=previous.filter(item=>!usedPrevious.has(item));
+  return {persistents,newRecords,missing};
+}
+function tally(list,field) {
+  const map=new Map();for(const record of list){const name=record[field]||'Não informado';if(!map.has(name))map.set(name,[]);map.get(name).push(record);}
+  return [...map.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'pt-BR'));
+}
+function drawChart(id,items,color) {
+  const root=$(id);root.replaceChildren();const max=Math.max(1,...items.slice(0,3).map(item=>item[1].length));
+  for(const [name,list] of items.slice(0,3)){const row=document.createElement('div');row.className='bar';const label=document.createElement('div');label.className='bartext';const title=document.createElement('span');title.textContent=name;const count=document.createElement('strong');count.textContent=list.length;label.append(title,count);const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill '+color;fill.style.width=(100*list.length/max)+'%';track.append(fill);row.append(label,track);root.append(row);}
+  if(!items.length)root.textContent='Sem registros nos últimos 7 dias.';
+}
+function updateTicketCount(){$('ticketTotal').textContent=records.filter(r=>r.ticket.trim()!=='').length;}
+function updateAreaSuggestions() {
+  const values=[...new Set(records.map(r=>r.area.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));const list=$('areaSuggestions');list.replaceChildren();values.forEach(value=>list.append(new Option(value,value)));
+}
+function filteredRecords() {
+  const query=norm($('search').value),sev=$('filterSeverity').value,age=$('filterAge').value;
+  return records.filter(r=>(!sev||r.sev===sev)&&(!age||r.age===age)&&(!query||norm([r.host,r.problem,r.sev,r.id,r.area,r.ticket,r.notes].join(' ')).includes(query)));
+}
+function renderHostTriggerTables() {
+  const recent=records.filter(r=>r.age==='Últimos 7 dias'),hosts=tally(recent,'host'),body=$('hostRows');body.replaceChildren();
+  for(const [name,list] of hosts){const row=document.createElement('tr');row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-pressed',String(selectedHost===name));row.setAttribute('aria-label','Filtrar triggers do host '+name);if(selectedHost===name)row.className='selected';td(row,name);td(row,list.length);td(row,new Set(list.map(r=>r.problem)).size);const toggle=()=>{selectedHost=selectedHost===name?null:name;renderHostTriggerTables();};row.addEventListener('click',toggle);row.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle();}});body.append(row);}
+  $('hostFilterStatus').textContent=selectedHost?'Exibindo triggers do host: '+selectedHost+'. Clique novamente no host ou use Limpar filtros.':'Clique em um host na tabela para mostrar somente suas triggers.';
+  const list=selectedHost?recent.filter(r=>r.host===selectedHost):recent,triggerBody=$('triggerRows');triggerBody.replaceChildren();
+  for(const [name,items] of tally(list,'problem')){const row=document.createElement('tr');td(row,name);td(row,items.length);triggerBody.append(row);}
+  if(!hosts.length){const row=document.createElement('tr');const cell=td(row,'Sem alertas recentes.');cell.colSpan=3;body.append(row);}
+  if(!tally(list,'problem').length){const row=document.createElement('tr');const cell=td(row,'Sem triggers para exibir.');cell.colSpan=2;triggerBody.append(row);}
+}
+function renderAreaSuggestionMenu(wrapper, input, record) {
+  const menu=wrapper.querySelector('.area-suggestions');menu.replaceChildren();
+  const query=norm(input.value);
+  const values=[...new Set(records.map(r=>r.area.trim()).filter(Boolean))]
+    .filter(value=>norm(value)!==query&&(!query||norm(value).includes(query)))
+    .sort((a,b)=>a.localeCompare(b,'pt-BR')).slice(0,8);
+  if(!values.length){menu.hidden=true;return;}
+  for(const value of values){
+    const option=document.createElement('button');option.type='button';option.className='area-suggestion';option.textContent=value;
+    option.addEventListener('pointerdown',event=>event.preventDefault());
+    option.addEventListener('click',()=>{input.value=value;record.area=value;dirty=true;saveRecord(record);updateTicketCount();updateAreaSuggestions();menu.hidden=true;});
+    menu.append(option);
+  }
+  menu.hidden=false;
+}
+function renderTable() {
+  const list=filteredRecords(),body=$('alertRows');body.replaceChildren();$('shown').textContent=`Exibindo ${list.length} de ${records.length} alertas`;
+  for(const record of list){
+    const row=document.createElement('tr');
+    td(row,record.dateText);td(row,record.age);td(row,record.host);td(row,record.problem);
+    const sevCell=td(row,'');const tag=document.createElement('span'),level=severity(record.sev);tag.className='tag s'+(level<0?0:level);tag.textContent=record.sev;sevCell.append(tag);
+    const areaCell=td(row,'');const areaWrap=document.createElement('div');areaWrap.className='area-editor';
+    const areaInput=document.createElement('textarea');areaInput.rows=2;areaInput.className='area-input';areaInput.value=record.area;areaInput.setAttribute('aria-label','Área responsável '+record.host+' '+record.problem);areaInput.placeholder='Ex.: Sistemas';
+    const areaMenu=document.createElement('div');areaMenu.className='area-suggestions';areaMenu.hidden=true;areaMenu.setAttribute('role','listbox');
+    areaInput.addEventListener('input',()=>{record.area=areaInput.value;dirty=true;saveRecord(record);updateAreaSuggestions();updateTicketCount();renderAreaSuggestionMenu(areaWrap,areaInput,record);});
+    areaInput.addEventListener('focus',()=>renderAreaSuggestionMenu(areaWrap,areaInput,record));
+    areaInput.addEventListener('blur',()=>{areaMenu.hidden=true;});
+    areaWrap.append(areaInput,areaMenu);areaCell.append(areaWrap);
+    const ticketCell=td(row,'');const ticketInput=document.createElement('input');ticketInput.type='text';ticketInput.className='ticket-input';ticketInput.value=record.ticket;ticketInput.setAttribute('aria-label','Chamado '+record.host+' '+record.problem);ticketInput.placeholder='Chamado';
+    ticketInput.addEventListener('input',()=>{record.ticket=ticketInput.value;dirty=true;saveRecord(record);updateTicketCount();});ticketCell.append(ticketInput);
+    const notesCell=td(row,'');const notesInput=document.createElement('textarea');notesInput.rows=2;notesInput.className='notes-input';notesInput.value=record.notes;notesInput.setAttribute('aria-label','Observações '+record.host+' '+record.problem);notesInput.placeholder='Registro, tratativa, retorno...';
+    notesInput.addEventListener('input',()=>{record.notes=notesInput.value;dirty=true;saveRecord(record);});notesCell.append(notesInput);
+    body.append(row);
+  }
+  if(!list.length){const row=document.createElement('tr');const cell=td(row,records.length?'Nenhum alerta corresponde aos filtros.':'Importe o CSV atual para exibir os alertas.');cell.colSpan=8;row.append(cell);body.append(row);}
+}
+function renderSeverity() {
+  const body=$('severityRows');body.replaceChildren();for(let i=0;i<SEVS.length;i++){const count=records.filter(r=>severity(r.sev)===i).length;if(!count)continue;const row=document.createElement('tr');const cell=td(row,'');const tag=document.createElement('span');tag.className='tag s'+i;tag.textContent=SEVS[i];cell.append(tag);td(row,count);td(row,REF[i]);body.append(row);}
+  const unknown=records.filter(r=>severity(r.sev)<0);if(unknown.length){const row=document.createElement('tr');td(row,'Não reconhecida / ausente');td(row,unknown.length);td(row,'Valor original preservado no CSV');body.append(row);}
+  if(!records.length){const row=document.createElement('tr');const cell=td(row,'Sem dados importados.');cell.colSpan=3;body.append(row);}
+}
+function alertLabel(count){return `${count} ${count===1?'alerta':'alertas'}`;}
+function generateSummary(recent,hosts,triggers,backlog,hostCount) {
+  const first=`Atualmente, o levantamento contém ${alertLabel(records.length)} ativos válidos. Desse total, ${alertLabel(backlog)} estão em backlog há mais de 7 dias e ${alertLabel(recent.length)} permanecem ativos tendo sido abertos nas últimas 168 horas, distribuídos em ${hostCount} hosts.`;
+  const second=hosts.length?'Os hosts com maior quantidade de alertas recentes são: '+hosts.slice(0,3).map(([name,list])=>`${name} (${alertLabel(list.length)} e ${new Set(list.map(r=>r.problem)).size} triggers distintas)`).join('; ')+'.':'Não há alertas ativos abertos nos últimos 7 dias para destacar hosts.';
+  const third=triggers.length?'As triggers mais frequentes entre os alertas recentes são: '+triggers.slice(0,3).map(([name,list])=>`${name} (${alertLabel(list.length)})`).join('; ')+'.':'Não há alertas ativos abertos nos últimos 7 dias para destacar triggers.';
+  return [first,second,third].join('\n\n');
+}
+function renderComparison() {
+  const body=$('missingRows');body.replaceChildren();
+  if(!comparison){$('persistCount').textContent='—';$('newCount').textContent='—';$('missingCount').textContent='—';$('compareStatus').textContent='Comparação não executada. Selecione uma tabela anterior para comparar os levantamentos.';const row=document.createElement('tr');const cell=td(row,'Nenhum levantamento anterior importado.');cell.colSpan=7;body.append(row);return;}
+  $('persistCount').textContent=comparison.persistents.length;$('newCount').textContent=comparison.newRecords.length;$('missingCount').textContent=comparison.missing.length;
+  $('compareStatus').textContent=`Comparação concluída: ${comparison.persistents.length} persistentes, ${comparison.newRecords.length} novos e ${comparison.missing.length} não presentes. Arquivo anterior: ${previousName||'não informado'}.`;
+  for(const record of comparison.missing){const row=document.createElement('tr');td(row,record.dateText);td(row,record.host);td(row,record.problem);td(row,record.sev);td(row,record.area);td(row,record.ticket);td(row,record.notes);body.append(row);}
+  if(!comparison.missing.length){const row=document.createElement('tr');const cell=td(row,'Nenhum alerta ausente.');cell.colSpan=7;body.append(row);}
+}
+function renderAll({refreshSummary=true}={}) {
+  const now=new Date();for(const record of records)record.age=classify(record.date,now);
+  const recent=records.filter(r=>r.age==='Últimos 7 dias'),backlog=records.filter(r=>r.age==='Backlog').length,hostCount=new Set(records.map(r=>r.host).filter(h=>h&&h!=='Host não informado')).size;
+  const triggers=tally(recent,'problem'),hosts=tally(recent,'host');
+  $('total').textContent=records.length;$('old').textContent=backlog;$('recent').textContent=recent.length;$('hostTotal').textContent=hostCount;$('invalid').textContent=records.filter(r=>r.age==='Não classificado').length;
+  updateTicketCount();updateAreaSuggestions();drawChart('triggerChart',triggers,'');drawChart('hostChart',hosts,'host');renderHostTriggerTables();renderSeverity();
+  const filter=$('filterSeverity'),selected=filter.value;filter.replaceChildren(new Option('Todas as severidades',''));[...new Set(records.map(r=>r.sev))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(value=>filter.add(new Option(value,value)));filter.value=[...filter.options].some(option=>option.value===selected)?selected:'';
+  renderTable();if(refreshSummary)$('summary').value=generateSummary(recent,hosts,triggers,backlog,hostCount);renderComparison();
+}
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
+function download(filename,content,mime) {
+  const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('saveStatus').textContent='Arquivo exportado: '+filename;
+}
+function exportCsv() {
+  if(!records.length){$('status').textContent='Importe um CSV atual antes de exportar.';return;}
+  const header=['Data de abertura','Classificação','Host','Problem / Trigger','Severidade','ID evento','Área responsável','Chamado','Observações'];
+  const data=[header,...records.map(r=>[r.dateText,r.age,r.host,r.problem,r.sev,r.id,r.area,r.ticket,r.notes])];
+  download('controle_alertas_zabbix.csv','\uFEFF'+data.map(row=>row.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');dirty=false;
+}
+function exportTableHtml() {
+  if(!records.length){$('status').textContent='Importe um CSV atual antes de exportar.';return;}
+  const header=['Data de abertura','Classificação','Host','Problem / Trigger','Severidade','Área responsável','Chamado','Observações'];
+  const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Controle de Alertas Zabbix</title><style>body{font:14px Arial;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:8px;text-align:left;vertical-align:top}th{background:#e6eef8}</style><h1>Controle de Alertas Ativos - Zabbix</h1><table><thead><tr>'+header.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+records.map(r=>'<tr>'+[r.dateText,r.age,r.host,r.problem,r.sev,r.area,r.ticket,r.notes].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></html>';
+  download('controle_alertas_zabbix_tabela.html',html,'text/html;charset=utf-8');
+}
+function exportMissing() {
+  if(!comparison){$('status').textContent='Importe também a tabela anterior para exportar a comparação.';return;}
+  const header=['Data original de abertura','Host','Problem / Trigger','Severidade','Área responsável','Chamado','Observações'];
+  const data=[header,...comparison.missing.map(r=>[r.dateText,r.host,r.problem,r.sev,r.area,r.ticket,r.notes])];
+  download('alertas_nao_presentes.csv','\uFEFF'+data.map(row=>row.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function exportReport() {
+  const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Resumo Zabbix - L10</title><style>body{font:16px system-ui;max-width:920px;margin:40px auto;padding:16px;line-height:1.7}p{margin:22px 0}</style><h1>Resumo semanal de alertas ativos - L10</h1>'+($('summary').value||'').split(/\n\s*\n/).map(value=>'<p>'+esc(value).replace(/\n/g,'<br>')+'</p>').join('')+'</html>';
+  download('resumo_zabbix_l10.html',html,'text/html;charset=utf-8');
+}
+function loadColumnWidths() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(COLUMN_LAYOUT_KEY)||'null');
+    if(Array.isArray(saved)&&saved.length===DEFAULT_COLUMN_WIDTHS.length&&saved.every(value=>Number.isFinite(value)&&value>0)){
+      const total=saved.reduce((sum,value)=>sum+value,0);
+      if(total>0)columnWidths=saved.map(value=>value*100/total);
+    }
+  } catch { columnWidths=[...DEFAULT_COLUMN_WIDTHS]; }
+}
+function applyColumnWidths() {
+  const cols=[...$('alertTable').querySelectorAll('col[data-column]')];
+  cols.forEach((col,index)=>{col.style.width=columnWidths[index]+'%';});
+}
+function saveColumnWidths() {
+  try {localStorage.setItem(COLUMN_LAYOUT_KEY,JSON.stringify(columnWidths));$('saveStatus').textContent='Largura das colunas salva neste navegador';}
+  catch {$('saveStatus').textContent='Não foi possível salvar a largura das colunas neste navegador.';}
+}
+function initColumnResizing() {
+  const table=$('alertTable'),headers=[...table.tHead.rows[0].cells];
+  headers.forEach((header,index)=>{
+    if(index===headers.length-1)return;
+    const handle=document.createElement('span');handle.className='column-resizer';handle.tabIndex=0;handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');handle.setAttribute('aria-label','Ajustar largura entre '+header.textContent+' e '+headers[index+1].textContent);handle.title='Arraste para ajustar a largura das colunas';
+    handle.addEventListener('pointerdown',event=>{
+      event.preventDefault();const startX=event.clientX,tableWidth=table.getBoundingClientRect().width;
+      const startLeft=columnWidths[index],startRight=columnWidths[index+1];document.body.classList.add('col-resizing');
+      const move=moveEvent=>{
+        const delta=(moveEvent.clientX-startX)/tableWidth*100;
+        const low=MIN_COLUMN_WIDTHS[index]-startLeft,high=startRight-MIN_COLUMN_WIDTHS[index+1];
+        const adjusted=Math.max(low,Math.min(high,delta));
+        columnWidths[index]=startLeft+adjusted;columnWidths[index+1]=startRight-adjusted;applyColumnWidths();
+      };
+      const stop=()=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointercancel',stop);document.body.classList.remove('col-resizing');saveColumnWidths();};
+      document.addEventListener('pointermove',move);document.addEventListener('pointerup',stop,{once:true});document.addEventListener('pointercancel',stop,{once:true});
+    });
+    handle.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;event.preventDefault();
+      const delta=event.key==='ArrowRight'?1:-1;
+      const low=MIN_COLUMN_WIDTHS[index]-columnWidths[index],high=columnWidths[index+1]-MIN_COLUMN_WIDTHS[index+1];
+      const adjusted=Math.max(low,Math.min(high,delta));columnWidths[index]+=adjusted;columnWidths[index+1]-=adjusted;applyColumnWidths();saveColumnWidths();
+    });
+    header.append(handle);
+  });
+  loadColumnWidths();applyColumnWidths();
+}
+
+async function processFiles() {
+  const currentFile=$('currentFile').files[0],previousFile=$('previousFile').files[0];
+  if(!currentFile){$('status').textContent='Selecione o CSV atual do Zabbix para continuar.';return;}
+  try {
+    $('status').textContent='Lendo e validando os arquivos...';currentName=currentFile.name;previousName=previousFile?.name||'';
+    const currentParsed=parseSource(await readFile(currentFile),'current');
+    if(!currentParsed.records.length)throw new Error('O CSV atual não contém registros válidos.');
+    let previousParsed=null;
+    if(previousFile){previousParsed=parseSource(await readFile(previousFile),'previous');previousRecords=previousParsed.records;previousCols=previousParsed.cols;}
+    else {previousRecords=[];previousCols={};}
+    currentCols=currentParsed.cols;records=currentParsed.records;
+    comparison=previousParsed?mergeOperationalData(records,previousRecords):null;
+    if(!previousParsed){for(const record of records){const saved=getSaved(record.key,record);record.area=record.area||String(saved.area||'');record.ticket=record.ticket||String(saved.ticket||'');record.notes=record.notes||String(saved.notes||'');}}
+    selectedHost=null;$('search').value='';$('filterSeverity').value='';$('filterAge').value='';dirty=false;
+    renderAll();
+    const summary=`${records.length} alertas atuais importados de ${currentName}.`+(previousParsed?` ${previousRecords.length} registros anteriores importados de ${previousName}. Comparação: ${comparison.persistents.length} persistentes, ${comparison.newRecords.length} novos e ${comparison.missing.length} não presentes.`:' Nenhum levantamento anterior foi selecionado.');
+    $('status').textContent=summary;
+  } catch(error) {$('status').textContent='Falha na importação: '+error.message;}
+}
+function clearFiles() {
+  if(dirty&&!confirm('Existem alterações que ainda não foram exportadas. Deseja descartá-las da tela e limpar os arquivos?'))return;
+  records=[];previousRecords=[];comparison=null;currentCols={};previousCols={};currentName='';previousName='';selectedHost=null;dirty=false;
+  $('currentFile').value='';$('previousFile').value='';$('search').value='';$('areaSuggestions').replaceChildren();$('filterSeverity').replaceChildren(new Option('Todas as severidades',''));$('filterAge').value='';$('summary').value='';
+  $('total').textContent='0';$('old').textContent='0';$('recent').textContent='0';$('hostTotal').textContent='0';$('ticketTotal').textContent='0';$('invalid').textContent='0';$('triggerChart').textContent='';$('hostChart').textContent='';$('shown').textContent='';$('hostRows').replaceChildren();$('triggerRows').replaceChildren();$('severityRows').replaceChildren();$('alertRows').replaceChildren();$('missingRows').replaceChildren();$('persistCount').textContent='—';$('newCount').textContent='—';$('missingCount').textContent='—';$('compareStatus').textContent='Importe uma tabela anterior para habilitar a comparação.';$('hostFilterStatus').textContent='Clique em um host na tabela para mostrar somente suas triggers.';$('status').textContent='Arquivos e dados exibidos foram limpos. As anotações salvas neste navegador foram mantidas para futuras importações.';$('saveStatus').textContent='Pronto para importar';
+}
+
+
+const THEME_STORAGE_KEY = 'zbx-oper-theme-v1';
+const AVAILABLE_THEMES = ['vanilla', 'dark', 'voke'];
+function applyTheme(theme, persist=true) {
+  const selected = AVAILABLE_THEMES.includes(theme) ? theme : 'vanilla';
+  document.documentElement.setAttribute('data-theme', selected);
+  $('themeSelect').value = selected;
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, selected); }
+    catch { $('saveStatus').textContent = 'Tema aplicado, mas não foi possível salvar a preferência neste navegador.'; }
+  }
+}
+function initThemeSelector() {
+  let savedTheme = 'vanilla';
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (AVAILABLE_THEMES.includes(stored)) savedTheme = stored;
+  } catch {}
+  applyTheme(savedTheme, false);
+  $('themeSelect').addEventListener('change', () => applyTheme($('themeSelect').value));
+}
+
+initColumnResizing();
+initThemeSelector();
+$('analyze').addEventListener('click',processFiles);
+$('clearFiles').addEventListener('click',clearFiles);
+$('clearHost').addEventListener('click',()=>{selectedHost=null;renderHostTriggerTables();});
+$('search').addEventListener('input',renderTable);
+$('filterSeverity').addEventListener('change',renderTable);
+$('filterAge').addEventListener('change',renderTable);
+$('exportCsv').addEventListener('click',exportCsv);
+$('exportHtml').addEventListener('click',exportTableHtml);
+$('exportMissing').addEventListener('click',exportMissing);
+$('exportTxt').addEventListener('click',()=>download('resumo_zabbix_l10.txt',$('summary').value,'text/plain;charset=utf-8'));
+$('exportReport').addEventListener('click',exportReport);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('summary').value);$('saveStatus').textContent='Resumo copiado';}catch{$('summary').select();$('saveStatus').textContent='Selecione o texto e pressione Ctrl+C';}});
+</script>
+</body>
+</html>
