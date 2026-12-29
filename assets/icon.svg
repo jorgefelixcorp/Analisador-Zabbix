@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Ícone do Analisador Zabbix</title>
+  <desc id="description">Ícone azul com tela de monitoramento, gráfico de alertas e símbolo de alerta.</desc>
+  <defs>
+    <linearGradient id="background" x1="76" y1="24" x2="436" y2="488" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1684D8"/>
+      <stop offset=".55" stop-color="#155CA3"/>
+      <stop offset="1" stop-color="#103E72"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="126" y1="128" x2="382" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FBFF"/>
+      <stop offset="1" stop-color="#DCEEFF"/>
+    </linearGradient>
+    <linearGradient id="alert" x1="356" y1="318" x2="444" y2="424" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#FF6B35"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <circle cx="76" cy="72" r="160" fill="#fff" opacity=".055"/>
+  <circle cx="438" cy="454" r="142" fill="#fff" opacity=".04"/>
+  <rect x="74" y="82" width="364" height="286" rx="38" fill="#0A3C68" opacity=".28"/>
+  <rect x="74" y="82" width="364" height="286" rx="38" fill="url(#screen)"/>
+  <rect x="74" y="82" width="364" height="54" rx="38" fill="#D5EAFE"/>
+  <rect x="74" y="112" width="364" height="24" fill="#D5EAFE"/>
+  <circle cx="109" cy="109" r="8" fill="#FF6B6B"/>
+  <circle cx="133" cy="109" r="8" fill="#FFC857"/>
+  <circle cx="157" cy="109" r="8" fill="#45C48B"/>
+  <path d="M112 306V276L160 249L205 270L258 204L310 242L366 188" fill="none" stroke="#155CA3" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#155CA3">
+    <circle cx="112" cy="306" r="10"/>
+    <circle cx="160" cy="249" r="10"/>
+    <circle cx="205" cy="270" r="10"/>
+    <circle cx="258" cy="204" r="10"/>
+    <circle cx="310" cy="242" r="10"/>
+    <circle cx="366" cy="188" r="10"/>
+  </g>
+  <circle cx="384" cy="382" r="68" fill="url(#alert)" stroke="#fff" stroke-width="12"/>
+  <path d="M384 343L420 407H348L384 343Z" fill="#fff"/>
+  <rect x="378" y="365" width="12" height="22" rx="6" fill="#D94C21"/>
+  <circle cx="384" cy="397" r="7" fill="#D94C21"/>
+  <rect x="194" y="368" width="124" height="36" rx="18" fill="#fff" opacity=".92"/>
+  <rect x="210" y="379" width="92" height="14" rx="7" fill="#155CA3" opacity=".8"/>
+</svg>

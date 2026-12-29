@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zabbix | Controle de Alertas Ativos</title>
+<link rel="icon" type="image/png" href="assets/nome.png">
 <style>
 :root{
   font-family:system-ui,-apple-system,Segoe UI,sans-serif;
@@ -55,6 +56,12 @@
 :root[data-theme="dark"] #hostRows tr:focus-visible{outline-color:var(--focus)}
 :root[data-theme="voke"] .area-suggestion:hover,:root[data-theme="voke"] .area-suggestion:focus{background:var(--soft-bg);color:var(--ink)}
 @media print{body{background:var(--input-bg)}button,input[type=file],.noprint,.column-resizer,.area-suggestions{display:none!important}.card{box-shadow:none;break-inside:avoid}.scroll{max-height:none;overflow:visible}textarea{border:0}main{max-width:none;width:100%;margin:0;padding:0}}
+#alertTable th .sort-button{display:inline!important;padding:0!important;background:transparent!important;color:var(--ink)!important}
+#alertTable th.sortable{padding:0}
+#alertTable th .sort-button{width:100%;height:100%;padding:8px 9px;background:transparent;color:var(--ink);border:0;border-radius:0;text-align:left;font-weight:700;white-space:nowrap}
+#alertTable th .sort-button:hover{background:var(--metric-bg)}
+#alertTable th .sort-button:focus-visible{outline-offset:-3px}
+#alertTable th .sort-indicator{display:inline-block;min-width:14px;margin-left:3px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -98,6 +105,8 @@ const COLUMN_LAYOUT_KEY = 'zbx-oper-layout-v1';
 const DEFAULT_COLUMN_WIDTHS = [9,8,18,28,8,13,7,9];
 const MIN_COLUMN_WIDTHS = [7,6,11,15,6,9,5,7];
 let columnWidths = [...DEFAULT_COLUMN_WIDTHS];
+let tableSort = { key:null, direction:'asc' };
+const TABLE_SORT_KEYS = ['date','age','host','problem','severity','area','ticket','notes'];
 
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -239,6 +248,29 @@ function filteredRecords() {
   const query=norm($('search').value),sev=$('filterSeverity').value,age=$('filterAge').value;
   return records.filter(r=>(!sev||r.sev===sev)&&(!age||r.age===age)&&(!query||norm([r.host,r.problem,r.sev,r.id,r.area,r.ticket,r.notes].join(' ')).includes(query)));
 }
+function sortedFilteredRecords() {
+  const list=filteredRecords();
+  if(!tableSort.key)return list;
+  const direction=tableSort.direction==='asc'?1:-1;
+  const ageRank={Backlog:0,'Últimos 7 dias':1,'Não classificado':2};
+  const textCompare=(a,b)=>String(a??'').localeCompare(String(b??''),'pt-BR',{numeric:true,sensitivity:'base'});
+  const sortValue=(record,key)=>{
+    if(key==='date')return record.date?record.date.getTime():null;
+    if(key==='age')return ageRank[record.age] ?? 99;
+    if(key==='severity')return severity(record.sev);
+    return record[key]??'';
+  };
+  return [...list].sort((a,b)=>{
+    const av=sortValue(a,tableSort.key),bv=sortValue(b,tableSort.key);
+    if(av===null||av===undefined||av===''){if(bv===null||bv===undefined||bv==='')return 0;return 1;}
+    if(bv===null||bv===undefined||bv==='')return -1;
+    if(tableSort.key==='severity'&&av<0){if(bv<0)return 0;return 1;}
+    if(tableSort.key==='severity'&&bv<0)return -1;
+    if(typeof av==='number'&&typeof bv==='number')return av===bv?0:(av<bv?-1:1)*direction;
+    const compared=textCompare(av,bv);
+    return compared===0?0:compared*direction;
+  });
+}
 function renderHostTriggerTables() {
   const recent=records.filter(r=>r.age==='Últimos 7 dias'),hosts=tally(recent,'host'),body=$('hostRows');body.replaceChildren();
   for(const [name,list] of hosts){const row=document.createElement('tr');row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-pressed',String(selectedHost===name));row.setAttribute('aria-label','Filtrar triggers do host '+name);if(selectedHost===name)row.className='selected';td(row,name);td(row,list.length);td(row,new Set(list.map(r=>r.problem)).size);const toggle=()=>{selectedHost=selectedHost===name?null:name;renderHostTriggerTables();};row.addEventListener('click',toggle);row.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle();}});body.append(row);}
@@ -264,7 +296,7 @@ function renderAreaSuggestionMenu(wrapper, input, record) {
   menu.hidden=false;
 }
 function renderTable() {
-  const list=filteredRecords(),body=$('alertRows');body.replaceChildren();$('shown').textContent=`Exibindo ${list.length} de ${records.length} alertas`;
+  const list=sortedFilteredRecords(),body=$('alertRows');body.replaceChildren();$('shown').textContent=`Exibindo ${list.length} de ${records.length} alertas`;
   for(const record of list){
     const row=document.createElement('tr');
     td(row,record.dateText);td(row,record.age);td(row,record.host);td(row,record.problem);
@@ -273,13 +305,16 @@ function renderTable() {
     const areaInput=document.createElement('textarea');areaInput.rows=2;areaInput.className='area-input';areaInput.value=record.area;areaInput.setAttribute('aria-label','Área responsável '+record.host+' '+record.problem);areaInput.placeholder='Ex.: Sistemas';
     const areaMenu=document.createElement('div');areaMenu.className='area-suggestions';areaMenu.hidden=true;areaMenu.setAttribute('role','listbox');
     areaInput.addEventListener('input',()=>{record.area=areaInput.value;dirty=true;saveRecord(record);updateAreaSuggestions();updateTicketCount();renderAreaSuggestionMenu(areaWrap,areaInput,record);});
+    areaInput.addEventListener('change',()=>renderTable());
     areaInput.addEventListener('focus',()=>renderAreaSuggestionMenu(areaWrap,areaInput,record));
     areaInput.addEventListener('blur',()=>{areaMenu.hidden=true;});
     areaWrap.append(areaInput,areaMenu);areaCell.append(areaWrap);
     const ticketCell=td(row,'');const ticketInput=document.createElement('input');ticketInput.type='text';ticketInput.className='ticket-input';ticketInput.value=record.ticket;ticketInput.setAttribute('aria-label','Chamado '+record.host+' '+record.problem);ticketInput.placeholder='Chamado';
     ticketInput.addEventListener('input',()=>{record.ticket=ticketInput.value;dirty=true;saveRecord(record);updateTicketCount();});ticketCell.append(ticketInput);
+    ticketInput.addEventListener('change',()=>renderTable());
     const notesCell=td(row,'');const notesInput=document.createElement('textarea');notesInput.rows=2;notesInput.className='notes-input';notesInput.value=record.notes;notesInput.setAttribute('aria-label','Observações '+record.host+' '+record.problem);notesInput.placeholder='Registro, tratativa, retorno...';
     notesInput.addEventListener('input',()=>{record.notes=notesInput.value;dirty=true;saveRecord(record);});notesCell.append(notesInput);
+    notesInput.addEventListener('change',()=>renderTable());
     body.append(row);
   }
   if(!list.length){const row=document.createElement('tr');const cell=td(row,records.length?'Nenhum alerta corresponde aos filtros.':'Importe o CSV atual para exibir os alertas.');cell.colSpan=8;row.append(cell);body.append(row);}
@@ -357,10 +392,31 @@ function saveColumnWidths() {
   catch {$('saveStatus').textContent='Não foi possível salvar a largura das colunas neste navegador.';}
 }
 function initColumnResizing() {
-  const table=$('alertTable'),headers=[...table.tHead.rows[0].cells];
+  const table=$('alertTable'),headers=[...table.tHead.rows[0].cells],labels=headers.map(header=>header.textContent.trim());
   headers.forEach((header,index)=>{
+    const label=labels[index];
+    header.classList.add('sortable');
+    header.setAttribute('aria-sort','none');
+    header.replaceChildren();
+    const sortButton=document.createElement('button');
+    sortButton.type='button';
+    sortButton.className='sort-button';
+    sortButton.dataset.sortKey=TABLE_SORT_KEYS[index];
+    sortButton.setAttribute('aria-label','Ordenar por '+label);
+    const indicator=document.createElement('span');
+    indicator.className='sort-indicator';
+    sortButton.append(document.createTextNode(label),indicator);
+    sortButton.addEventListener('click',()=>{
+      const key=TABLE_SORT_KEYS[index];
+      if(tableSort.key===key)tableSort.direction=tableSort.direction==='asc'?'desc':'asc';
+      else tableSort={key,direction:key==='severity'?'desc':'asc'};
+      updateTableSortHeaders();
+      renderTable();
+    });
+    header.append(sortButton);
     if(index===headers.length-1)return;
-    const handle=document.createElement('span');handle.className='column-resizer';handle.tabIndex=0;handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');handle.setAttribute('aria-label','Ajustar largura entre '+header.textContent+' e '+headers[index+1].textContent);handle.title='Arraste para ajustar a largura das colunas';
+    const handle=document.createElement('span');handle.className='column-resizer';handle.tabIndex=0;handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');handle.setAttribute('aria-label','Ajustar largura entre '+label+' e '+labels[index+1]);handle.title='Arraste para ajustar a largura das colunas';
+    handle.addEventListener('pointerdown',event=>event.stopPropagation());
     handle.addEventListener('pointerdown',event=>{
       event.preventDefault();const startX=event.clientX,tableWidth=table.getBoundingClientRect().width;
       const startLeft=columnWidths[index],startRight=columnWidths[index+1];document.body.classList.add('col-resizing');
@@ -382,6 +438,16 @@ function initColumnResizing() {
     header.append(handle);
   });
   loadColumnWidths();applyColumnWidths();
+}
+function updateTableSortHeaders() {
+  const headers=[...$('alertTable').tHead.rows[0].cells];
+  headers.forEach(header=>{
+    const button=header.querySelector('.sort-button');
+    const indicator=button?.querySelector('.sort-indicator');
+    const active=button&&button.dataset.sortKey===tableSort.key;
+    header.setAttribute('aria-sort',active?(tableSort.direction==='asc'?'ascending':'descending'):'none');
+    if(indicator)indicator.textContent=active?(tableSort.direction==='asc'?'▲':'▼'):'';
+  });
 }
 
 async function processFiles() {
