@@ -50,7 +50,8 @@
   --host-hover:#f7d3f8; --host-selected:#e8c2ea; --resizer-hover:#3d64a3;
   --warning-ink:#884600; --pill-bg:#e4f2e9; --pill-ink:#245d48; --compare-bg:#f8e9f8;
 }
-*{box-sizing:border-box}body{margin:0;background:var(--page-bg);color:var(--ink);transition:background-color .3s ease,color .3s ease}main{width:calc(100% - 20px);max-width:1920px;margin:12px auto;padding:0 4px}header{margin-bottom:12px}.app-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.app-heading{min-width:0}.theme-control{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding-top:2px}.theme-control label{font-size:13px;font-weight:650;color:var(--muted)}#themeSelect{min-width:142px;background:var(--input-bg);color:var(--ink)}h1{margin:0;font-size:27px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:10px 0}p{line-height:1.45}.sub,.hint{color:var(--muted)}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 3px 14px var(--shadow-card);transition:background-color .3s ease,border-color .3s ease,color .3s ease}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}.filegroup{display:flex;flex:1 1 330px;flex-direction:column;gap:6px;min-width:min(330px,100%)}button,.filebutton{background:var(--primary);color:var(--primary-ink);border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font:inherit;display:inline-block}button.alt{background:var(--soft-bg);color:var(--soft-ink);border:1px solid var(--soft-border)}button.danger{background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-border)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}input,select,textarea{font:inherit;border:1px solid var(--input-border);border-radius:7px;padding:9px;color:var(--ink);background:var(--input-bg)}input[type=file]{max-width:100%;width:100%}input[type=search]{width:min(420px,100%)}textarea{width:100%;min-height:180px;line-height:1.6;resize:vertical}input[type=text]{min-width:100px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.metric{background:var(--metric-bg);border-radius:9px;padding:16px}.metric strong{display:block;font-size:29px;color:var(--metric-value)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}.bar{margin:13px 0}.bartext{display:flex;justify-content:space-between;gap:14px;font-size:13px;overflow-wrap:anywhere}.track{height:12px;background:var(--track-bg);border-radius:10px;margin-top:6px;overflow:hidden}.fill{height:100%;background:var(--chart-fill);border-radius:10px}.fill.host{background:var(--chart-host-fill)}.scroll{overflow:auto;max-height:520px;border:1px solid var(--scroll-border);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--table-line);vertical-align:middle}th{position:sticky;top:0;background:var(--table-head);z-index:1;white-space:nowrap}td{overflow-wrap:anywhere}td input{width:100%;min-width:0;font-size:13px}td select{min-width:0;font-size:13px}.detail{min-width:1280px;table-layout:fixed}.detail td{padding:5px 6px;font-size:12.5px;line-height:1.3}.detail td:nth-child(3),.detail td:nth-child(4){overflow-wrap:anywhere;word-break:normal}.detail td input,.detail td textarea{display:block;width:100%;min-width:0;margin:0;font:12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;padding:6px;border-radius:6px}.detail td textarea{height:44px;min-height:40px;max-height:68px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.detail td .area-input{height:44px;min-height:40px;max-height:64px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.detail td .notes-input{height:44px;min-height:40px}.area-editor{position:relative;width:100%;min-width:0}.area-suggestions{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:5;max-height:160px;overflow:auto;background:var(--input-bg);border:1px solid var(--suggest-border);border-radius:7px;box-shadow:0 5px 16px var(--shadow-popup);padding:3px}.area-suggestions[hidden]{display:none}.area-suggestion{display:block;width:100%;padding:6px 7px;border:0;border-radius:4px;background:var(--input-bg);color:var(--ink);text-align:left;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.area-suggestion:hover,.area-suggestion:focus{background:var(--metric-bg)}.column-resizer{position:absolute;right:-3px;top:0;width:7px;height:100%;cursor:col-resize;touch-action:none;z-index:4;background:transparent}.column-resizer:hover,.column-resizer:focus-visible{background:var(--resizer-hover);outline:0}.col-resizing,.col-resizing *{cursor:col-resize!important;user-select:none!important}#hostRows tr{cursor:pointer}#hostRows tr:hover{background:var(--host-hover)}#hostRows tr.selected{background:var(--host-selected);font-weight:650}#hostRows tr:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}.tag{border-radius:5px;padding:4px 7px;white-space:nowrap;display:inline-block;font-weight:650}.s0{background:var(--sev0-bg);color:var(--sev0-ink)}.s1{background:var(--sev1-bg);color:var(--sev1-ink)}.s2{background:var(--sev2-bg);color:var(--sev2-ink)}.s3{background:var(--sev3-bg);color:var(--sev3-ink)}.s4{background:var(--sev4-bg);color:var(--sev4-ink)}.s5{background:var(--sev5-bg);color:var(--sev5-ink)}.warn{color:var(--warning-ink);font-weight:600}.muted{color:var(--muted);font-size:13px}.pill{font-size:12px;background:var(--pill-bg);border-radius:20px;padding:6px 10px;color:var(--pill-ink)}.statusline{min-height:1.5em}.compare-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}.compare-metric{background:var(--compare-bg);border:1px solid var(--border);border-radius:8px;padding:12px}.compare-metric strong{display:block;font-size:23px}.empty{padding:14px;color:var(--muted)}.spacer{height:5px}@media(max-width:600px){main{width:calc(100% - 12px);padding:0 2px}.card{padding:11px}.row>*{max-width:100%}.detail{min-width:1180px}}@media(max-width:700px){.app-header{flex-direction:column;gap:8px}.theme-control{padding-top:0}}
+*{box-sizing:border-box}body{margin:0;background:var(--page-bg);color:var(--ink);transition:background-color .3s ease,color .3s ease}main{width:calc(100% - 20px);max-width:1920px;margin:12px auto;padding:0 4px}header{margin-bottom:12px}.app-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.app-heading{min-width:0}.theme-control{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding-top:2px}.theme-control label{font-size:13px;font-weight:650;color:var(--muted)}#themeSelect{min-width:142px;background:var(--input-bg);color:var(--ink)}h1{margin:0;font-size:27px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:10px 0}p{line-height:1.45}.sub,.hint{color:var(--muted)}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 3px 14px var(--shadow-card);transition:background-color .3s ease,border-color .3s ease,color .3s ease}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}.filegroup{display:flex;flex:1 1 330px;flex-direction:column;gap:6px;min-width:min(330px,100%)}button,.filebutton{background:var(--primary);color:var(--primary-ink);border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font:inherit;display:inline-block}button.alt{background:var(--soft-bg);color:var(--soft-ink);border:1px solid var(--soft-border)}button.danger{background:var(--danger-bg);color:var(--danger-ink);border:1px solid var(--danger-border)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}input,select,textarea{font:inherit;border:1px solid var(--input-border);border-radius:7px;padding:9px;color:var(--ink);background:var(--input-bg)}input[type=file]{max-width:100%;width:100%}input[type=search]{width:min(420px,100%)}textarea{width:100%;min-height:180px;line-height:1.6;resize:vertical}input[type=text]{min-width:100px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.metric{background:var(--metric-bg);border-radius:9px;padding:16px}.metric strong{display:block;font-size:29px;color:var(--metric-value)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}.bar{margin:13px 0}.bartext{display:flex;justify-content:space-between;gap:14px;font-size:13px;overflow-wrap:anywhere}.track{height:12px;background:var(--track-bg);border-radius:10px;margin-top:6px;overflow:hidden}.fill{height:100%;background:var(--chart-fill);border-radius:10px}.fill.host{background:var(--chart-host-fill)}.scroll{overflow:auto;max-height:520px;border:1px solid var(--scroll-border);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--table-line);vertical-align:middle}th{position:sticky;top:0;background:var(--table-head);z-index:1;white-space:nowrap}td{overflow-wrap:anywhere}td input{width:100%;min-width:0;font-size:13px}td select{min-width:0;font-size:13px}.detail{min-width:1280px;table-layout:fixed}.detail td{padding:5px 6px;font-size:12.5px;line-height:1.3}.detail td:nth-child(3),.detail td:nth-child(4){overflow-wrap:anywhere;word-break:normal}.detail td input,.detail td textarea{display:block;width:100%;min-width:0;margin:0;font:12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;padding:6px;border-radius:6px}.detail td textarea{height:44px;min-height:40px;max-height:68px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.detail td .area-input{height:44px;min-height:40px;max-height:64px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}.detail td .notes-input{height:44px;min-height:40px}.area-editor{position:relative;width:100%;min-width:0}.area-suggestions{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:5;max-height:160px;overflow:auto;background:var(--input-bg);border:1px solid var(--suggest-border);border-radius:7px;box-shadow:0 5px 16px var(--shadow-popup);padding:3px}.area-suggestions[hidden]{display:none}.area-suggestion{display:block;width:100%;padding:6px 7px;border:0;border-radius:4px;background:var(--input-bg);color:var(--ink);text-align:left;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}.area-suggestion:hover,.area-suggestion:focus{background:var(--metric-bg)}.column-resizer{position:absolute;right:-3px;top:0;width:7px;height:100%;cursor:col-resize;touch-action:none;z-index:4;background:transparent}.column-resizer:hover,.column-resizer:focus-visible{background:var(--resizer-hover);outline:0}.col-resizing,.col-resizing *{cursor:col-resize!important;user-select:none!important}#hostRows tr{cursor:pointer}#hostRows tr:hover{background:var(--host-hover)}#hostRows tr.selected{background:var(--host-selected);font-weight:650}#hostRows tr:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}.tag{border-radius:5px;padding:4px 7px;white-space:nowrap;display:inline-block;font-weight:650}.s0{background:var(--sev0-bg);color:var(--sev0-ink)}.s1{background:var(--sev1-bg);color:var(--sev1-ink)}.s2{background:var(--sev2-bg);color:var(--sev2-ink)}.s3{background:var(--sev3-bg);color:var(--sev3-ink)}.s4{background:var(--sev4-bg);color:var(--sev4-ink)}.s5{background:var(--sev5-bg);color:var(--sev5-ink)}.warn{color:var(--warning-ink);font-weight:600}.muted{color:var(--muted);font-size:13px}.pill{font-size:12px;background:var(--pill-bg);border-radius:20px;padding:6px 10px;color:var(--pill-ink)}.statusline{min-height:1.5em}.compare-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}.compare-metric{background:var(--compare-bg);border:1px solid var(--border);border-radius:8px;padding:12px}.compare-metric strong{display:block;font-size:23px}.empty{padding:14px;color:var(--muted)}.spacer{height:5px}dialog#staleDialog{max-width:520px;width:calc(100% - 32px);border:2px solid var(--danger-border);border-radius:12px;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 18px 60px rgba(0,0,0,.35)}dialog#staleDialog::backdrop{background:rgba(95,0,0,.55)}.dialog-danger{background:var(--danger-bg);color:var(--danger-ink);padding:18px;border-bottom:1px solid var(--danger-border)}.dialog-danger h3{margin:0 0 8px}.dialog-content{padding:18px}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;padding:0 18px 18px}
+@media(max-width:600px){main{width:calc(100% - 12px);padding:0 2px}.card{padding:11px}.row>*{max-width:100%}.detail{min-width:1180px}}@media(max-width:700px){.app-header{flex-direction:column;gap:8px}.theme-control{padding-top:0}}
 :root[data-theme="dark"] .card{backdrop-filter:none}
 :root[data-theme="dark"] .area-suggestion:hover,:root[data-theme="dark"] .area-suggestion:focus{background:var(--soft-bg);color:var(--ink)}
 :root[data-theme="dark"] #hostRows tr:focus-visible{outline-color:var(--focus)}
@@ -74,11 +75,11 @@
 <section class="card">
 <h2>1. Importar alertas e levantamento anterior</h2>
 <div class="row">
-  <label class="filegroup"><strong>CSV atual do Zabbix</strong><input type="file" id="currentFile" accept=".csv,text/csv"></label>
-  <label class="filegroup"><strong>Tabela anterior preenchida (backup CSV)</strong><input type="file" id="previousFile" accept=".csv,text/csv"></label>
+  <label class="filegroup"><strong>Arquivo atual do Zabbix</strong><input type="file" id="currentFile" accept=".csv,.html,text/csv,text/html"></label>
+  <label class="filegroup"><strong>Tabela anterior preenchida (backup)</strong><input type="file" id="previousFile" accept=".csv,.html,text/csv,text/html"></label>
 </div>
 <div class="row" style="margin-top:12px"><button type="button" id="analyze">Processar arquivos</button><button type="button" id="clearFiles" class="danger">Limpar arquivos</button><span class="pill" id="saveStatus">Pronto para importar</span></div>
-<p class="hint">O arquivo atual deve conter os alertas ativos exportados pelo Zabbix. O segundo arquivo é opcional e recupera Área responsável, Chamado e Observações. A correspondência usa ID do evento quando existe nos dois arquivos; caso contrário, usa Host + Problem + data/hora original de abertura. Os dados editados também são salvos neste navegador.</p>
+<p class="hint">O arquivo atual deve conter os alertas ativos exportados pelo Zabbix. O segundo arquivo é opcional e recupera Área responsável, Chamado e Observações. A correspondência usa ID do evento quando existe nos dois arquivos; caso contrário, usa Host + Problem + data/hora original de abertura. Os arquivos exportados carregam data/hora UTC, base oculta de Host + Problem → Área responsável e podem ser restaurados automaticamente no navegador. Se o arquivo anterior for mais antigo que o atual, será exibida uma confirmação antes da importação. Chamado e Observações não entram na base de aprendizado.</p>
 <p id="status" role="status" class="muted statusline" aria-live="polite"></p>
 </section>
 
@@ -92,6 +93,11 @@
 
 <section class="card"><div class="row between"><h2>6. Comparação com o levantamento anterior</h2><button type="button" id="exportMissing" class="alt">Exportar não presentes CSV</button></div><p class="hint" id="compareStatus">Importe uma tabela anterior para habilitar a comparação.</p><div class="compare-metrics"><div class="compare-metric">Persistentes<strong id="persistCount">—</strong></div><div class="compare-metric">Novos<strong id="newCount">—</strong></div><div class="compare-metric">Não presentes<strong id="missingCount">—</strong></div></div><h3>Alertas existentes no levantamento anterior e ausentes no atual</h3><div class="scroll"><table><thead><tr><th>Data original de abertura</th><th>Host</th><th>Problem / Trigger</th><th>Severidade</th><th>Área responsável</th><th>Chamado</th><th>Observações</th></tr></thead><tbody id="missingRows"></tbody></table></div><p class="muted">A ausência na exportação atual não significa necessariamente que o alerta foi resolvido ou normalizado. O histórico é apresentado somente como “não presente”.</p></section>
 </main>
+<dialog id="staleDialog" aria-labelledby="staleDialogTitle">
+  <div class="dialog-danger"><h3 id="staleDialogTitle">Arquivo anterior detectado</h3><p id="staleDialogMessage"></p></div>
+  <div class="dialog-content"><p>Prosseguir substituirá o levantamento anterior carregado neste processamento. Você poderá perder a referência mais recente usada na comparação.</p></div>
+  <div class="dialog-actions"><button type="button" id="staleCancel" class="alt">Cancelar</button><button type="button" id="staleConfirm" class="danger">Prosseguir mesmo assim</button></div>
+</dialog>
 
 <script>
 'use strict';
@@ -101,6 +107,11 @@ const REF = ['Sem classificação de criticidade','Informativo','Atenção','Cri
 const STORAGE_PREFIX = 'zbx-oper-v3:';
 let records = [], previousRecords = [], comparison = null, selectedHost = null, dirty = false, currentName = '', previousName = '';
 let currentCols = {}, previousCols = {};
+const LEARNING_STORAGE_KEY = 'zbx-area-learning-v1';
+const LEARNING_MARKER = '__ZBX_AREA_LEARNING_V1__';
+const EXPORT_META_MARKER = '__ZBX_EXPORT_META_V1__';
+const FILE_DB_NAME = 'zbx-analisador-files-v1';
+const FILE_DB_STORE = 'files';
 const COLUMN_LAYOUT_KEY = 'zbx-oper-layout-v1';
 const DEFAULT_COLUMN_WIDTHS = [9,8,18,28,8,13,7,9];
 const MIN_COLUMN_WIDTHS = [7,6,11,15,6,9,5,7];
@@ -124,6 +135,157 @@ function parseCSV(text, delimiter) {
   row.push(cell); if(row.some(v=>String(v).trim()!==''))result.push(row);
   if(quoted) throw new Error('O CSV contém aspas não fechadas. Verifique o arquivo de origem.');
   return result;
+}
+function learningKey(record) {
+  return norm(record.host)+'\u0001'+norm(record.problem);
+}
+function loadLearningStore() {
+  try {
+    const value=JSON.parse(localStorage.getItem(LEARNING_STORAGE_KEY)||'{}');
+    return value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  } catch { return {}; }
+}
+function saveLearningStore(value) {
+  try {localStorage.setItem(LEARNING_STORAGE_KEY,JSON.stringify(value));}
+  catch {$('saveStatus').textContent='Armazenamento de aprendizado indisponível; exporte o arquivo para preservar as categorias.';}
+}
+function mergeLearningStore(source) {
+  const store=loadLearningStore();
+  if(!source||typeof source!== 'object'||Array.isArray(source))return store;
+  for(const [key,item] of Object.entries(source)){
+    if(!item||typeof item!=='object')continue;
+    const area=String(item.area||'').trim(),host=String(item.host||'').trim(),problem=String(item.problem||'').trim();
+    if(!area||!host||!problem)continue;
+    const previous=store[key];
+    if(!previous||String(item.updatedAt||'')>=String(previous.updatedAt||''))store[key]={host,problem,area,updatedAt:String(item.updatedAt||new Date().toISOString())};
+  }
+  saveLearningStore(store);
+  return store;
+}
+function rememberArea(record) {
+  const area=String(record.area||'').trim();
+  if(!area)return;
+  const store=loadLearningStore(),key=learningKey(record);
+  store[key]={host:record.host,problem:record.problem,area,updatedAt:new Date().toISOString()};
+  saveLearningStore(store);
+}
+function learnedArea(record) {
+  const item=loadLearningStore()[learningKey(record)];
+  return item&&String(item.area||'').trim()||'';
+}
+function extractLearningMetadata(text) {
+  const markers=[LEARNING_MARKER,EXPORT_META_MARKER];
+  const positions=markers.map(marker=>({marker,index:text.indexOf(marker)})).filter(item=>item.index>=0).sort((a,b)=>a.index-b.index);
+  const baseText=positions.length?text.slice(0,positions[0].index):text;
+  let learning={},exportMeta={};
+  for(let i=0;i<positions.length;i++){
+    const start=positions[i].index+positions[i].marker.length;
+    const end=i+1<positions.length?positions[i+1].index:text.length;
+    const raw=text.slice(start,end).replace(/^\uFEFF/,'').replace(/<\/script>\s*$/i,'').trim();
+    try {
+      const objectStart=raw.indexOf('{'),objectEnd=raw.lastIndexOf('}');
+      const parsed=JSON.parse(objectStart>=0&&objectEnd>objectStart?raw.slice(objectStart,objectEnd+1):raw);
+      if(positions[i].marker===LEARNING_MARKER)learning=parsed;
+      else exportMeta=parsed;
+    } catch {}
+  }
+  return {text:baseText,learning,exportMeta};
+}
+function parseHtmlRows(text) {
+  const documentHtml=new DOMParser().parseFromString(text,'text/html');
+  const table=documentHtml.querySelector('table');
+  if(!table)throw new Error('O HTML não contém uma tabela de alertas válida.');
+  return [...table.rows].map(row=>[...row.cells].map(cell=>cell.textContent.trim()));
+}
+function learningForExport() {
+  records.forEach(rememberArea);
+  return loadLearningStore();
+}
+function learningJsonForExport() {
+  return JSON.stringify(learningForExport()).replace(/</g,'\\u003c');
+}
+function exportMetaForExport() {
+  return JSON.stringify({exportedAt:new Date().toISOString(),formatVersion:1}).replace(/</g,'\\u003c');
+}
+function timestampForFile(file, parsed) {
+  const exportedAt=parsed?.exportMeta?.exportedAt;
+  const exportedDate=exportedAt?new Date(exportedAt):null;
+  if(exportedDate&&!Number.isNaN(exportedDate.getTime()))return exportedDate;
+  const modified=file?.lastModified?new Date(file.lastModified):null;
+  return modified&&!Number.isNaN(modified.getTime())?modified:null;
+}
+function confirmStaleImport(currentTimestamp, previousTimestamp) {
+  if(!currentTimestamp||!previousTimestamp||previousTimestamp>=currentTimestamp)return Promise.resolve(true);
+  const dialog=$('staleDialog');
+  const format=value=>new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'medium',timeZone:'UTC'}).format(value)+' UTC';
+  $('staleDialogMessage').textContent=`O arquivo atual foi exportado/modificado em ${format(currentTimestamp)} e o arquivo anterior em ${format(previousTimestamp)}.`;
+  return new Promise(resolve=>{
+    const finish=value=>{dialog.close();resolve(value);};
+    $('staleConfirm').onclick=()=>finish(true);
+    $('staleCancel').onclick=()=>finish(false);
+    dialog.addEventListener('cancel',()=>finish(false),{once:true});
+    dialog.showModal();
+  });
+}
+function openFileDatabase() {
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(FILE_DB_NAME,1);
+    request.onupgradeneeded=()=>request.result.createObjectStore(FILE_DB_STORE,{keyPath:'slot'});
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function savePersistedFile(slot,file,text) {
+  const db=await openFileDatabase();
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction(FILE_DB_STORE,'readwrite');
+    transaction.objectStore(FILE_DB_STORE).put({slot,name:file.name,type:file.type||'',text,lastModified:file.lastModified});
+    transaction.oncomplete=()=>{db.close();resolve();};
+    transaction.onerror=()=>{db.close();reject(transaction.error);};
+  });
+}
+async function clearPersistedFiles() {
+  const db=await openFileDatabase();
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction(FILE_DB_STORE,'readwrite');
+    transaction.objectStore(FILE_DB_STORE).clear();
+    transaction.oncomplete=()=>{db.close();resolve();};
+    transaction.onerror=()=>{db.close();reject(transaction.error);};
+  });
+}
+async function clearPersistedSlot(slot) {
+  const db=await openFileDatabase();
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction(FILE_DB_STORE,'readwrite');
+    transaction.objectStore(FILE_DB_STORE).delete(slot);
+    transaction.oncomplete=()=>{db.close();resolve();};
+    transaction.onerror=()=>{db.close();reject(transaction.error);};
+  });
+}
+async function loadPersistedFile(slot) {
+  const db=await openFileDatabase();
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction(FILE_DB_STORE,'readonly').objectStore(FILE_DB_STORE).get(slot);
+    request.onsuccess=()=>{db.close();resolve(request.result||null);};
+    request.onerror=()=>{db.close();reject(request.error);};
+  });
+}
+async function restorePersistedFiles() {
+  try {
+    const current=await loadPersistedFile('current'),previous=await loadPersistedFile('previous');
+    if(!current)return;
+    const transfer=new DataTransfer();
+    transfer.items.add(new File([current.text],current.name,{type:current.type||'text/csv',lastModified:current.lastModified||Date.now()}));
+    $('currentFile').files=transfer.files;
+    if(previous){
+      const previousTransfer=new DataTransfer();
+      previousTransfer.items.add(new File([previous.text],previous.name,{type:previous.type||'text/csv',lastModified:previous.lastModified||Date.now()}));
+      $('previousFile').files=previousTransfer.files;
+    }
+    await processFiles();
+  } catch {
+    $('status').textContent='Não foi possível restaurar os arquivos salvos neste navegador.';
+  }
 }
 function detectDelimiter(text) {
   const sample=text.replace(/^\uFEFF/,'').split(/\r?\n/,1)[0];
@@ -188,7 +350,9 @@ function readFile(file) {
   });
 }
 function parseSource(text, mode) {
-  const delimiter=detectDelimiter(text), matrix=parseCSV(text,delimiter);
+  const extracted=extractLearningMetadata(text),source=extracted.text;
+  const isHtml=/<!doctype html|<html[\s>]/i.test(source);
+  const delimiter=detectDelimiter(source), matrix=isHtml?parseHtmlRows(source):parseCSV(source,delimiter);
   if(matrix.length<2)throw new Error('O arquivo não possui cabeçalho e registros.');
   const headers=matrix.shift().map(h=>String(h).trim());
   const cols={
@@ -211,7 +375,7 @@ function parseSource(text, mode) {
     record.key=identityKey(record);record.age=classify(date);
     return record;
   });
-  return {records:data,cols,headers,delimiter};
+  return {records:data,cols,headers,delimiter,isHtml,learning:extracted.learning,exportMeta:extracted.exportMeta};
 }
 function mergeOperationalData(current, previous) {
   const queues=new Map();
@@ -223,9 +387,10 @@ function mergeOperationalData(current, previous) {
     if(old){usedPrevious.add(old);persistents.push({current:currentRecord,previous:old});}
     else newRecords.push(currentRecord);
     // Campos não vazios do backup têm prioridade; valores vazios nunca apagam anotações locais.
-    currentRecord.area=(old?.area||'').trim()||String(saved.area||'').trim()||currentRecord.area;
+    currentRecord.area=(old?.area||'').trim()||String(saved.area||'').trim()||currentRecord.area||learnedArea(currentRecord);
     currentRecord.ticket=(old?.ticket||'').trim()||String(saved.ticket||'').trim()||currentRecord.ticket;
     currentRecord.notes=(old?.notes||'').trim()||String(saved.notes||'').trim()||currentRecord.notes;
+    rememberArea(currentRecord);
     saveRecord(currentRecord);
   }
   const missing=previous.filter(item=>!usedPrevious.has(item));
@@ -283,14 +448,15 @@ function renderHostTriggerTables() {
 function renderAreaSuggestionMenu(wrapper, input, record) {
   const menu=wrapper.querySelector('.area-suggestions');menu.replaceChildren();
   const query=norm(input.value);
-  const values=[...new Set(records.map(r=>r.area.trim()).filter(Boolean))]
+  const suggestion=learnedArea(record);
+  const values=[...new Set([...records.map(r=>r.area.trim()).filter(Boolean),...(suggestion?[suggestion]:[])])]
     .filter(value=>norm(value)!==query&&(!query||norm(value).includes(query)))
     .sort((a,b)=>a.localeCompare(b,'pt-BR')).slice(0,8);
   if(!values.length){menu.hidden=true;return;}
   for(const value of values){
     const option=document.createElement('button');option.type='button';option.className='area-suggestion';option.textContent=value;
     option.addEventListener('pointerdown',event=>event.preventDefault());
-    option.addEventListener('click',()=>{input.value=value;record.area=value;dirty=true;saveRecord(record);updateTicketCount();updateAreaSuggestions();menu.hidden=true;});
+    option.addEventListener('click',()=>{input.value=value;record.area=value;dirty=true;rememberArea(record);saveRecord(record);updateTicketCount();updateAreaSuggestions();menu.hidden=true;});
     menu.append(option);
   }
   menu.hidden=false;
@@ -305,7 +471,7 @@ function renderTable() {
     const areaInput=document.createElement('textarea');areaInput.rows=2;areaInput.className='area-input';areaInput.value=record.area;areaInput.setAttribute('aria-label','Área responsável '+record.host+' '+record.problem);areaInput.placeholder='Ex.: Sistemas';
     const areaMenu=document.createElement('div');areaMenu.className='area-suggestions';areaMenu.hidden=true;areaMenu.setAttribute('role','listbox');
     areaInput.addEventListener('input',()=>{record.area=areaInput.value;dirty=true;saveRecord(record);updateAreaSuggestions();updateTicketCount();renderAreaSuggestionMenu(areaWrap,areaInput,record);});
-    areaInput.addEventListener('change',()=>renderTable());
+    areaInput.addEventListener('change',()=>{rememberArea(record);renderTable();});
     areaInput.addEventListener('focus',()=>renderAreaSuggestionMenu(areaWrap,areaInput,record));
     areaInput.addEventListener('blur',()=>{areaMenu.hidden=true;});
     areaWrap.append(areaInput,areaMenu);areaCell.append(areaWrap);
@@ -356,12 +522,13 @@ function exportCsv() {
   if(!records.length){$('status').textContent='Importe um CSV atual antes de exportar.';return;}
   const header=['Data de abertura','Classificação','Host','Problem / Trigger','Severidade','ID evento','Área responsável','Chamado','Observações'];
   const data=[header,...records.map(r=>[r.dateText,r.age,r.host,r.problem,r.sev,r.id,r.area,r.ticket,r.notes])];
-  download('controle_alertas_zabbix.csv','\uFEFF'+data.map(row=>row.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');dirty=false;
+  const csv=data.map(row=>row.map(csvCell).join(';')).join('\r\n')+'\r\n'+LEARNING_MARKER+'\r\n'+learningJsonForExport()+'\r\n'+EXPORT_META_MARKER+'\r\n'+exportMetaForExport();
+  download('controle_alertas_zabbix.csv','\uFEFF'+csv,'text/csv;charset=utf-8');dirty=false;
 }
 function exportTableHtml() {
   if(!records.length){$('status').textContent='Importe um CSV atual antes de exportar.';return;}
   const header=['Data de abertura','Classificação','Host','Problem / Trigger','Severidade','Área responsável','Chamado','Observações'];
-  const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Controle de Alertas Zabbix</title><style>body{font:14px Arial;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:8px;text-align:left;vertical-align:top}th{background:#e6eef8}</style><h1>Controle de Alertas Ativos - Zabbix</h1><table><thead><tr>'+header.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+records.map(r=>'<tr>'+[r.dateText,r.age,r.host,r.problem,r.sev,r.area,r.ticket,r.notes].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></html>';
+  const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Controle de Alertas Zabbix</title><style>body{font:14px Arial;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:8px;text-align:left;vertical-align:top}th{background:#e6eef8}</style><h1>Controle de Alertas Ativos - Zabbix</h1><table><thead><tr>'+header.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+records.map(r=>'<tr>'+[r.dateText,r.age,r.host,r.problem,r.sev,r.area,r.ticket,r.notes].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table><script type="application/json" id="zbx-area-learning">'+LEARNING_MARKER+learningJsonForExport()+'</scr'+'ipt><script type="application/json" id="zbx-export-meta">'+EXPORT_META_MARKER+exportMetaForExport()+'</scr'+'ipt></html>';
   download('controle_alertas_zabbix_tabela.html',html,'text/html;charset=utf-8');
 }
 function exportMissing() {
@@ -452,25 +619,39 @@ function updateTableSortHeaders() {
 
 async function processFiles() {
   const currentFile=$('currentFile').files[0],previousFile=$('previousFile').files[0];
-  if(!currentFile){$('status').textContent='Selecione o CSV atual do Zabbix para continuar.';return;}
+  if(!currentFile){$('status').textContent='Selecione o arquivo atual do Zabbix para continuar.';return;}
   try {
     $('status').textContent='Lendo e validando os arquivos...';currentName=currentFile.name;previousName=previousFile?.name||'';
-    const currentParsed=parseSource(await readFile(currentFile),'current');
+    const currentText=await readFile(currentFile),currentParsed=parseSource(currentText,'current');
+    mergeLearningStore(currentParsed.learning);
     if(!currentParsed.records.length)throw new Error('O CSV atual não contém registros válidos.');
     let previousParsed=null;
-    if(previousFile){previousParsed=parseSource(await readFile(previousFile),'previous');previousRecords=previousParsed.records;previousCols=previousParsed.cols;}
-    else {previousRecords=[];previousCols={};}
+    if(previousFile){
+      const previousText=await readFile(previousFile);
+      previousParsed=parseSource(previousText,'previous');
+      const currentTimestamp=timestampForFile(currentFile,currentParsed);
+      const previousTimestamp=timestampForFile(previousFile,previousParsed);
+      if(!(await confirmStaleImport(currentTimestamp,previousTimestamp))) {
+        $('status').textContent='Importação cancelada pelo usuário. Os dados atuais não foram substituídos.';
+        return;
+      }
+      mergeLearningStore(previousParsed.learning);previousRecords=previousParsed.records;previousCols=previousParsed.cols;
+      await savePersistedFile('previous',previousFile,previousText);
+    }
+    else {previousRecords=[];previousCols={};await clearPersistedSlot('previous');}
     currentCols=currentParsed.cols;records=currentParsed.records;
     comparison=previousParsed?mergeOperationalData(records,previousRecords):null;
-    if(!previousParsed){for(const record of records){const saved=getSaved(record.key,record);record.area=record.area||String(saved.area||'');record.ticket=record.ticket||String(saved.ticket||'');record.notes=record.notes||String(saved.notes||'');}}
+    if(!previousParsed){for(const record of records){const saved=getSaved(record.key,record);record.area=record.area||String(saved.area||'')||learnedArea(record);record.ticket=record.ticket||String(saved.ticket||'');record.notes=record.notes||String(saved.notes||'');rememberArea(record);}}
+    await savePersistedFile('current',currentFile,currentText);
     selectedHost=null;$('search').value='';$('filterSeverity').value='';$('filterAge').value='';dirty=false;
     renderAll();
     const summary=`${records.length} alertas atuais importados de ${currentName}.`+(previousParsed?` ${previousRecords.length} registros anteriores importados de ${previousName}. Comparação: ${comparison.persistents.length} persistentes, ${comparison.newRecords.length} novos e ${comparison.missing.length} não presentes.`:' Nenhum levantamento anterior foi selecionado.');
     $('status').textContent=summary;
   } catch(error) {$('status').textContent='Falha na importação: '+error.message;}
 }
-function clearFiles() {
+async function clearFiles() {
   if(dirty&&!confirm('Existem alterações que ainda não foram exportadas. Deseja descartá-las da tela e limpar os arquivos?'))return;
+  try {await clearPersistedFiles();} catch {}
   records=[];previousRecords=[];comparison=null;currentCols={};previousCols={};currentName='';previousName='';selectedHost=null;dirty=false;
   $('currentFile').value='';$('previousFile').value='';$('search').value='';$('areaSuggestions').replaceChildren();$('filterSeverity').replaceChildren(new Option('Todas as severidades',''));$('filterAge').value='';$('summary').value='';
   $('total').textContent='0';$('old').textContent='0';$('recent').textContent='0';$('hostTotal').textContent='0';$('ticketTotal').textContent='0';$('invalid').textContent='0';$('triggerChart').textContent='';$('hostChart').textContent='';$('shown').textContent='';$('hostRows').replaceChildren();$('triggerRows').replaceChildren();$('severityRows').replaceChildren();$('alertRows').replaceChildren();$('missingRows').replaceChildren();$('persistCount').textContent='—';$('newCount').textContent='—';$('missingCount').textContent='—';$('compareStatus').textContent='Importe uma tabela anterior para habilitar a comparação.';$('hostFilterStatus').textContent='Clique em um host na tabela para mostrar somente suas triggers.';$('status').textContent='Arquivos e dados exibidos foram limpos. As anotações salvas neste navegador foram mantidas para futuras importações.';$('saveStatus').textContent='Pronto para importar';
@@ -512,6 +693,7 @@ $('exportMissing').addEventListener('click',exportMissing);
 $('exportTxt').addEventListener('click',()=>download('resumo_zabbix_l10.txt',$('summary').value,'text/plain;charset=utf-8'));
 $('exportReport').addEventListener('click',exportReport);
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('summary').value);$('saveStatus').textContent='Resumo copiado';}catch{$('summary').select();$('saveStatus').textContent='Selecione o texto e pressione Ctrl+C';}});
+restorePersistedFiles();
 </script>
 </body>
 </html>

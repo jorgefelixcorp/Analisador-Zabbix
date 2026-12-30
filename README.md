@@ -15,7 +15,8 @@ O projeto é hospedado online no GitHub, mas não depende de backend próprio ne
 - Filtragem por host, severidade, idade e texto.
 - Tabela operacional editável com área responsável, chamado e observações.
 - Sugestões de áreas já utilizadas.
-- Salvamento local das anotações e larguras das colunas no navegador.
+- Salvamento local das anotações, larguras das colunas e dos dois últimos arquivos no navegador.
+- Timestamp UTC nos exports para detectar levantamentos anteriores.
 - Comparação com levantamento anterior por ID de evento ou dados de fallback.
 - Resumo executivo editável e exportável.
 - Temas **Vanilla**, **Escuro** e **Voke**.
@@ -161,6 +162,7 @@ O texto pode ser alterado antes de copiar ou exportar.
 | Exportar relatório HTML | `resumo_zabbix_l10.html` | Resumo executivo em documento HTML |
 
 O CSV usa separador ponto e vírgula (`;`) e é salvo em UTF-8 com BOM para melhorar a compatibilidade com Excel.
+Os CSVs e HTMLs exportados pela ferramenta mantêm nomes fixos para substituição fácil e incluem a data/hora UTC de exportação nos metadados. Ao selecionar um levantamento anterior mais antigo que o arquivo atual, o site exige confirmação antes de prosseguir.
 
 ## Armazenamento local e privacidade
 
@@ -173,12 +175,14 @@ O navegador pode guardar:
 - anotações por alerta, usando ID de evento ou uma chave baseada em host, problema e data;
 - larguras das colunas;
 - tema selecionado.
+- os dois últimos arquivos processados, usando IndexedDB.
 
 Os dados ficam no armazenamento persistente do navegador da origem publicada (normalmente `localStorage`). Em linguagem cotidiana, é comum chamá-los de “dados em cache”, mas tecnicamente o `localStorage` não é o cache HTTP utilizado pelo navegador para recursos da página. Limpar dados do site, limpar o armazenamento do navegador ou usar outro navegador/perfil pode removê-los ou torná-los indisponíveis.
 
 A hospedagem online não sincroniza anotações entre navegadores, computadores ou perfis. O mesmo navegador, perfil e origem da página são necessários para reutilizar os dados gravados. Trocas de domínio, HTTP/HTTPS ou ambiente também podem alterar a origem e o armazenamento visível.
 
 O botão **Limpar arquivos** limpa a tela e os arquivos selecionados, mas mantém as anotações já salvas no navegador.
+O mesmo botão também remove os arquivos restauráveis salvos no IndexedDB.
 
 Exporte os dados regularmente. A ferramenta não substitui um banco de dados, backup corporativo ou histórico institucional.
 
