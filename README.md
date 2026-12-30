@@ -2,7 +2,17 @@
 
 O **Analisador Zabbix** é uma página HTML única para analisar alertas ativos exportados do Zabbix, preparar o acompanhamento semanal de L10/EOS e manter áreas responsáveis, chamados e observações por alerta.
 
+**Versão atual:** 1.3.0. A versão funcional do `index-bkp online.html` é registrada como 1.0.0.
+
 O projeto é hospedado online no GitHub, mas não depende de backend próprio nem envia os CSVs ou suas informações para um servidor da aplicação. Todo o processamento acontece no navegador.
+
+## Política de versão e baseline
+
+- O `index-bkp online.html` é a baseline funcional registrada como **1.0.0**.
+- O `index.html` ativo deve exibir sempre a versão atual no título da página e no cabeçalho visual.
+- A cada atualização publicada, aumente a versão conforme a alteração, atualize o `README.md`, o `CHANGELOG.md` e os identificadores visuais do `index.html`.
+- Não reutilize uma versão já publicada; registre no changelog o que foi adicionado, alterado ou corrigido.
+- Versões pré-alfa somente devem ser registradas quando houver um histórico comprovável de builds ou entregas intermediárias.
 
 ## Funcionalidades
 
@@ -14,6 +24,8 @@ O projeto é hospedado online no GitHub, mas não depende de backend próprio ne
 - Gráficos dos principais problemas/triggers e hosts dos últimos 7 dias.
 - Filtragem por host, severidade, idade e texto.
 - Tabela operacional editável com área responsável, chamado e observações.
+- Seleção individual ou em massa na tabela operacional, com seleção de hosts semelhantes.
+- Aplicação em massa de área responsável, chamado e observações com confirmação.
 - Sugestões de áreas já utilizadas.
 - Salvamento local das anotações, larguras das colunas e dos dois últimos arquivos no navegador.
 - Timestamp UTC nos exports para detectar levantamentos anteriores.
@@ -219,6 +231,7 @@ Para uma verificação rápida:
 4. Teste arquivos com separadores vírgula, ponto e vírgula e tabulação.
 5. Teste UTF-8 e Windows-1252.
 6. Confirme as datas, severidades, filtros, exportações e persistência no navegador.
+7. Confirme que o contador "Exibindo X de Y alertas" aparece e que as linhas da tabela são renderizadas.
 
 Recomendação de CSV mínimo para testes:
 
@@ -241,6 +254,11 @@ Confira se o arquivo possui uma coluna de data de abertura e uma de Problem/Trig
 - confirme o separador;
 - tente salvar o arquivo como UTF-8;
 - remova quebras de linha/aspas incorretas no cabeçalho.
+- se o contador aparecer, mas os dados não forem exibidos, recarregue a página sem cache (`Ctrl+F5`) para atualizar o `index.html` publicado.
+
+### A tabela para de renderizar
+
+Se o CSV for carregado e a quantidade de alertas for reconhecida, mas as linhas não forem exibidas, atualize a página para a versão mais recente do `index.html`. Uma versão antiga do HTML pode não conter o elemento de contagem `#shown` usado pela renderização atual. Limpe o cache da página quando necessário e reprocesse os arquivos.
 
 ### Datas ficam como não classificadas
 
